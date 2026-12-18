@@ -21,3 +21,20 @@ class Review(models.Model):
 
     def __str__(self):
         return self.email
+    
+    
+    
+from django.utils import timezone
+
+class Post(models.Model):
+    title = models.CharField(max_length=200)
+    post_date = models.DateField(default=timezone.localdate)
+    image = models.ImageField(upload_to='posts/')
+    paragraph = models.TextField()
+    more_details_for_the_dedicated_page = models.TextField(
+        max_length=1000,
+        default=' '
+    )
+
+    def __str__(self):
+        return self.title

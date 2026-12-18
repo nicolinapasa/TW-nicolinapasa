@@ -10,6 +10,20 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="{% static 'css/home_style.css' %}">
     <link rel="stylesheet" href="{% static 'css/cursor.css' %}">
+    <style>
+        .post-card img,
+        .post-card .img-small,
+        article .img-small {
+            display: block !important;
+            width: 100% !important;
+            max-width: 300px !important;
+            height: auto !important;
+            max-height: 200px !important;
+            object-fit: cover !important;
+            border-radius: 8px;
+            margin: 0 0 15px 0;
+        }
+    </style>
 </head>
 
 <body>
@@ -59,6 +73,28 @@
                 <a href="#" class="btn">Vezi mai mult</a>
             </div>
         </section>
+
+        <section class="posts">
+            <h2>Articole</h2>
+
+            {% for post in posts %}
+            <article class="post-card">
+                <h3 class="post-title">{{ post.title }}</h3>
+                <p class="post-date">Posted on {{ post.post_date|date:"d.m.Y" }}</p>
+
+                {% if post.image %}
+                <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-small">
+                {% endif %}
+
+                <p class="post-paragraph">{{ post.paragraph }}</p>
+
+                <a href="{% url 'post_detail' post.id %}" class="btn">Detalii</a>
+            </article>
+            {% empty %}
+            <p class="empty">Nu există articole momentan.</p>
+            {% endfor %}
+        </section>
+
 
         <section class="reviews">
             <h2>Recenzii</h2>

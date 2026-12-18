@@ -513,3 +513,70 @@ main .delete-confirmation a {
     color: #3471B8;
     text-decoration: none;
 }
+
+
+/* POSTS SECTION */
+
+.posts {
+    margin: 50px 0 30px;
+}
+
+.posts h2 {
+    color: #3471B8;
+    font-size: 26px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.post-card {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.post-card .post-title {
+    color: #3471B8;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.post-card .post-date {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.post-card .img-small {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 15px;
+    object-fit: cover;
+}
+
+.post-card .post-paragraph {
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.posts .empty {
+    text-align: center;
+    color: #777;
+    font-style: italic;
+}
+
+/* Imagine mică în cardul de post */
+.post-card .img-small,
+article .img-small {
+    display: block;
+    width: 100%;
+    max-width: 320px;      /* <- limitează lățimea */
+    height: auto;          /* păstrează proporțiile */
+    max-height: 220px;     /* <- limitează înălțimea */
+    object-fit: cover;     /* decupează frumos, fără distorsiune */
+    border-radius: 8px;
+    margin: 0 0 15px 0;
+}
