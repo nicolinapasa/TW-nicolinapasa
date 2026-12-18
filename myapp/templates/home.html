@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunitatea de Tehnologii Web</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home_style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/cursor.css' %}">
+    <style>
+        .post-card img,
+        .post-card .img-small,
+        article .img-small {
+            display: block !important;
+            width: 100% !important;
+            max-width: 300px !important;
+            height: auto !important;
+            max-height: 200px !important;
+            object-fit: cover !important;
+            border-radius: 8px;
+            margin: 0 0 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>Comunitatea de Tehnologii Web 2025</h1>
+            <nav>
+                <a href="{% url 'home' %}">Acasă</a>
+                <a href="{% url 'galerie' %}">Galerie</a>
+                <a href="{% url 'chatbot' %}">Chatbot</a>
+                <a href="{% url 'universities' %}">Universități</a>
+                <a href="{% url 'meals' %}">Rețete</a>
+                <a href="{% url 'login' %}">Ieșire</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="columns">
+            <div class="column">
+                <h2>HTML *&* CSS</h2>
+                <p>
+                    Învață să creezi pagini web folosind HTML
+                    și CSS și descoperă elementele de bază
+                    ale dezvoltării web.
+                </p>
+                <a href="#" class="btn">Vezi mai mult</a>
+            </div>
+
+            <div class="column">
+                <h2>JavaScript</h2>
+                <p>
+                    Descoperă cum poți adăuga interactivitate
+                    și funcționalități dinamice paginilor tale web.
+                </p>
+                <a href="#" class="btn">Vezi mai mult</a>
+            </div>
+
+            <div class="column">
+                <h2>Proiecte Web</h2>
+                <p>
+                    Explorează proiecte realizate de studenți
+                    și găsește idei pentru propriile proiecte
+                    de dezvoltare web.
+                </p>
+                <a href="#" class="btn">Vezi mai mult</a>
+            </div>
+        </section>
+
+        <section class="posts">
+            <h2>Articole</h2>
+
+            {% for post in posts %}
+            <article class="post-card">
+                <h3 class="post-title">{{ post.title }}</h3>
+                <p class="post-date">Posted on {{ post.post_date|date:"d.m.Y" }}</p>
+
+                {% if post.image %}
+                <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-small">
+                {% endif %}
+
+                <p class="post-paragraph">{{ post.paragraph }}</p>
+
+                <a href="{% url 'post_detail' post.id %}" class="btn">Detalii</a>
+            </article>
+            {% empty %}
+            <p class="empty">Nu există articole momentan.</p>
+            {% endfor %}
+        </section>
+
+
+        <section class="reviews">
+            <h2>Recenzii</h2>
+
+            <ul>
+                {% for review in reviews %}
+                <li>
+                    <p>
+                        <strong>{{ review.email }}</strong>
+                        <span class="review-date">{{ review.date|date:"d.m.Y H:i" }}</span>
+                    </p>
+
+                    <p class="review-rating">
+                        Rating: {{ review.rating }}/5
+                    </p>
+
+                    <p>{{ review.comment }}</p>
+
+                    <div class="review-actions">
+                        <a href="{% url 'update_review' review.id %}">
+                            Modifică
+                        </a>
+
+                        <a href="{% url 'delete_review' review.id %}">
+                            Șterge
+                        </a>
+                    </div>
+                </li>
+                {% empty %}
+                <li>Nu există recenzii momentan.</li>
+                {% endfor %}
+            </ul>
+
+            <a href="{% url 'submit_review' %}">
+                Lasă o recenzie
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Comunitatea de Tehnologii Web</p>
+            <p>
+                <a href="https://www.uvt.ro/">
+                    Universitatea de Vest din Timișoara
+                </a>
+                |
+                <a href="https://info.uvt.ro/">
+                    Facultatea de Informatică
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="{% static 'TS/cursor.js' %}"></script>
+</body>
+
+</html>
