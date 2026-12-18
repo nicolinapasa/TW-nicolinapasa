@@ -28,6 +28,7 @@
     </header>
 
     <main class="container">
+
         <section class="columns">
             <div class="column">
                 <h2>HTML *&* CSS</h2>
@@ -36,9 +37,7 @@
                     și CSS și descoperă elementele de bază
                     ale dezvoltării web.
                 </p>
-                <a href="#" class="btn">
-                    Vezi mai mult
-                </a>
+                <a href="#" class="btn">Vezi mai mult</a>
             </div>
 
             <div class="column">
@@ -47,9 +46,7 @@
                     Descoperă cum poți adăuga interactivitate
                     și funcționalități dinamice paginilor tale web.
                 </p>
-                <a href="#" class="btn">
-                    Vezi mai mult
-                </a>
+                <a href="#" class="btn">Vezi mai mult</a>
             </div>
 
             <div class="column">
@@ -59,18 +56,52 @@
                     și găsește idei pentru propriile proiecte
                     de dezvoltare web.
                 </p>
-                <a href="#" class="btn">
-                    Vezi mai mult
-                </a>
+                <a href="#" class="btn">Vezi mai mult</a>
             </div>
         </section>
+
+        <section class="reviews">
+            <h2>Recenzii</h2>
+
+            <ul>
+                {% for review in reviews %}
+                <li>
+                    <p>
+                        <strong>{{ review.email }}</strong>
+                        <span class="review-date">{{ review.date|date:"d.m.Y H:i" }}</span>
+                    </p>
+
+                    <p class="review-rating">
+                        Rating: {{ review.rating }}/5
+                    </p>
+
+                    <p>{{ review.comment }}</p>
+
+                    <div class="review-actions">
+                        <a href="{% url 'update_review' review.id %}">
+                            Modifică
+                        </a>
+
+                        <a href="{% url 'delete_review' review.id %}">
+                            Șterge
+                        </a>
+                    </div>
+                </li>
+                {% empty %}
+                <li>Nu există recenzii momentan.</li>
+                {% endfor %}
+            </ul>
+
+            <a href="{% url 'submit_review' %}">
+                Lasă o recenzie
+            </a>
+        </section>
+
     </main>
 
     <footer>
         <div class="container">
-            <p>
-                &copy; 2026 Comunitatea de Tehnologii Web
-            </p>
+            <p>&copy; 2026 Comunitatea de Tehnologii Web</p>
             <p>
                 <a href="https://www.uvt.ro/">
                     Universitatea de Vest din Timișoara
